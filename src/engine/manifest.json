@@ -1,0 +1,1041 @@
+[
+ {
+  "file": "engine/core/core.js",
+  "system": "core",
+  "from": "ge_core.js"
+ },
+ {
+  "file": "engine/core/core_lists.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/core/core_noise.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/lighting/light_glsl.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/lighting/ge_probes_glsl.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/lighting/ge_shadowfx_glsl.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/core/core_shaders.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/renderer/pe_texcap.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/camera/settings.js",
+  "system": "camera"
+ },
+ {
+  "file": "engine/core/presets.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/effects/settings.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/gui/settings.js",
+  "system": "gui"
+ },
+ {
+  "file": "engine/lighting/settings.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/materials/settings.js",
+  "system": "materials"
+ },
+ {
+  "file": "engine/planet/settings.js",
+  "system": "planet"
+ },
+ {
+  "file": "engine/player/settings.js",
+  "system": "player"
+ },
+ {
+  "file": "engine/renderer/settings.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/sky/settings.js",
+  "system": "sky"
+ },
+ {
+  "file": "engine/terrain/settings.js",
+  "system": "terrain"
+ },
+ {
+  "file": "engine/tiers/settings.js",
+  "system": "tiers"
+ },
+ {
+  "file": "engine/vegetation/settings.js",
+  "system": "vegetation"
+ },
+ {
+  "file": "engine/vehicles/settings.js",
+  "system": "vehicles"
+ },
+ {
+  "file": "engine/water/settings.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/worldgen/settings.js",
+  "system": "worldgen"
+ },
+ {
+  "file": "engine/living/settings.js",
+  "system": "living"
+ },
+ {
+  "file": "engine/sound/settings.js",
+  "system": "sound"
+ },
+ {
+  "file": "engine/core/core2.js",
+  "system": "core",
+  "from": "ge_core.js"
+ },
+ {
+  "file": "engine/renderer/shaders.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/sky/shaders.js",
+  "system": "sky"
+ },
+ {
+  "file": "engine/terrain/shaders.js",
+  "system": "terrain"
+ },
+ {
+  "file": "engine/roads/shaders.js",
+  "system": "roads"
+ },
+ {
+  "file": "engine/vegetation/shaders.js",
+  "system": "vegetation"
+ },
+ {
+  "file": "engine/water/shaders.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/core/pe_core.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/core/pe_auto.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/core/pe_iface.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/core/pe_workers.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/core/pe_wind.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/collision/pe_spatial.js",
+  "system": "collision"
+ },
+ {
+  "file": "engine/core/pe_switches.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/events/ge_events.js",
+  "system": "events"
+ },
+ {
+  "file": "engine/core/ge_clock.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/tiers/ge_tiers.js",
+  "system": "tiers"
+ },
+ {
+  "file": "engine/terrain/world.js",
+  "system": "terrain",
+  "from": "ge_world.js"
+ },
+ {
+  "file": "engine/core/world.js",
+  "system": "core",
+  "from": "ge_world.js"
+ },
+ {
+  "file": "engine/worldgen/generate.js",
+  "system": "worldgen",
+  "from": "ge_world.js"
+ },
+ {
+  "file": "engine/worldgen/erosion.js",
+  "system": "worldgen"
+ },
+ {
+  "file": "engine/worldgen/climate.js",
+  "system": "worldgen"
+ },
+ {
+  "file": "engine/worldgen/world_cache.js",
+  "system": "worldgen"
+ },
+ {
+  "file": "engine/worldgen/terrain_rules.js",
+  "system": "worldgen"
+ },
+ {
+  "file": "engine/roads/roads.js",
+  "system": "roads"
+ },
+ {
+  "file": "engine/terrain/world2.js",
+  "system": "terrain",
+  "from": "ge_world.js"
+ },
+ {
+  "file": "engine/water/ge_water.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/vegetation/ge_plants.js",
+  "system": "vegetation"
+ },
+ {
+  "file": "engine/renderer/render.js",
+  "system": "renderer",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/renderer/render2.js",
+  "system": "renderer",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/materials/render.js",
+  "system": "materials",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/tiers/render.js",
+  "system": "tiers",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/sky/render.js",
+  "system": "sky",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/terrain/render.js",
+  "system": "terrain",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/input/render.js",
+  "system": "input",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/core/render.js",
+  "system": "core",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/vegetation/ge_grass_gpu.js",
+  "system": "vegetation"
+ },
+ {
+  "file": "engine/vegetation/render.js",
+  "system": "vegetation",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/vegetation/tree_draw.js",
+  "system": "vegetation"
+ },
+ {
+  "file": "engine/decals/render.js",
+  "system": "decals",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/lighting/render.js",
+  "system": "lighting",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/water/render.js",
+  "system": "water",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/planet/render.js",
+  "system": "planet",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/gui/render.js",
+  "system": "gui",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/renderer/render3.js",
+  "system": "renderer",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/materials/render2.js",
+  "system": "materials",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/renderer/render4.js",
+  "system": "renderer",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/materials/render3.js",
+  "system": "materials",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/tiers/render2.js",
+  "system": "tiers",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/gui/render2.js",
+  "system": "gui",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/renderer/render5.js",
+  "system": "renderer",
+  "from": "ge_render.js"
+ },
+ {
+  "file": "engine/planet/ge_planet.js",
+  "system": "planet"
+ },
+ {
+  "file": "engine/effects/ge_orbfx.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/orbfx_glsl.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/orbfx_list.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/_reg.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/_ctl_fxb.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/magma_cracked_plates.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/volumetric_light.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/glitch_art.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/dissolve_burn.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/pigment_clouds.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/glow_cube.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/glass_caustics.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/_ctl_fxd.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/bolt.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/plasma_globe.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/fire_orb_shield.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/shatter.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/gravity_well.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/stencil_worlds_cube.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/_ctl_fxa.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/chrome_mirror.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/energy_shield.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/fire_orb.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/vortex_shield.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/plasma_lightning.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/magma_crust.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/reflect_gloss.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/_glsl_fxc.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/_ctl_fxc.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/tesseract.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/hollow.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/fibonacci_strands.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/mirage_card.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/melt.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/tension.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/neural_sphere.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/orbfx_system.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/effects/fx/_post_fxa.js",
+  "system": "effects"
+ },
+ {
+  "file": "engine/lighting/ge_lights.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/weather/ge_weather.js",
+  "system": "weather"
+ },
+ {
+  "file": "engine/renderer/ge_taa.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/materials/ge_texcomp.js",
+  "system": "materials"
+ },
+ {
+  "file": "engine/api/ge_api.js",
+  "system": "api"
+ },
+ {
+  "file": "engine/camera/ge_bookmarks.js",
+  "system": "camera"
+ },
+ {
+  "file": "engine/core/pe_log.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/water/sea_state.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/water/sea_fft.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/renderer/ge_exposure.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/water/ge_under.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/core/pe_objects.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/core/pe_pool.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/core/pe_scene_graph.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/props/ge_props.js",
+  "system": "props"
+ },
+ {
+  "file": "engine/rocks/rock_core.js",
+  "system": "rocks"
+ },
+ {
+  "file": "engine/rocks/ge_rocks.js",
+  "system": "rocks"
+ },
+ {
+  "file": "engine/vegetation/falling_leaves.js",
+  "system": "vegetation"
+ },
+ {
+  "file": "engine/props/props_map.js",
+  "system": "props"
+ },
+ {
+  "file": "engine/rocks/ground_contact.js",
+  "system": "rocks"
+ },
+ {
+  "file": "engine/rocks/piece_contacts.js",
+  "system": "rocks"
+ },
+ {
+  "file": "engine/rocks/piece_step.js",
+  "system": "rocks"
+ },
+ {
+  "file": "engine/worldgen/stream_gen.js",
+  "system": "worldgen"
+ },
+ {
+  "file": "engine/terrain/stream.js",
+  "system": "terrain"
+ },
+ {
+  "file": "engine/terrain/stream_render.js",
+  "system": "terrain"
+ },
+ {
+  "file": "engine/terrain/destruct.js",
+  "system": "terrain"
+ },
+ {
+  "file": "engine/terrain/holes.js",
+  "system": "terrain"
+ },
+ {
+  "file": "engine/interiors/ge_interiors.js",
+  "system": "interiors"
+ },
+ {
+  "file": "engine/terrain/detail_mesh.js",
+  "system": "terrain"
+ },
+ {
+  "file": "engine/nav/ge_nav.js",
+  "system": "nav"
+ },
+ {
+  "file": "engine/nav/nav_dynamic.js",
+  "system": "nav"
+ },
+ {
+  "file": "engine/lighting/ge_horizon.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/lighting/ge_probes.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/terrain/terrain_fixes.js",
+  "system": "terrain"
+ },
+ {
+  "file": "engine/lighting/ge_shadowfx.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/lighting/ge_shaftmedium.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/water/ge_bedshadow.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/water/sea_probe.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/decals/ge_prints.js",
+  "system": "decals"
+ },
+ {
+  "file": "engine/decals/prints_shaders.js",
+  "system": "decals"
+ },
+ {
+  "file": "engine/decals/prints_system.js",
+  "system": "decals"
+ },
+ {
+  "file": "engine/groundstate/gs_shaders.js",
+  "system": "groundstate"
+ },
+ {
+  "file": "engine/groundstate/gs_system.js",
+  "system": "groundstate"
+ },
+ {
+  "file": "engine/player/play.js",
+  "system": "player",
+  "from": "new_effects67.js"
+ },
+ {
+  "file": "engine/player/play2.js",
+  "system": "player",
+  "from": "new_effects67.js"
+ },
+ {
+  "file": "engine/terrain/play.js",
+  "system": "terrain",
+  "from": "new_effects67.js"
+ },
+ {
+  "file": "engine/water/play.js",
+  "system": "water",
+  "from": "new_effects67.js"
+ },
+ {
+  "file": "engine/entities/play.js",
+  "system": "entities",
+  "from": "new_effects67.js"
+ },
+ {
+  "file": "engine/core/pe_fsm.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/core/pe_gamestate.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/entities/pe_entity_mgr.js",
+  "system": "entities"
+ },
+ {
+  "file": "engine/sim/pe_fixedstep.js",
+  "system": "sim"
+ },
+ {
+  "file": "engine/net/pe_net_worker.js",
+  "system": "net"
+ },
+ {
+  "file": "engine/net/pe_net.js",
+  "system": "net"
+ },
+ {
+  "file": "engine/entities/pe_changed.js",
+  "system": "entities"
+ },
+ {
+  "file": "engine/camera/play.js",
+  "system": "camera",
+  "from": "new_effects67.js"
+ },
+ {
+  "file": "engine/collision/physics.js",
+  "system": "collision",
+  "from": "new_effects67.js"
+ },
+ {
+  "file": "engine/collision/ball_pool.js",
+  "system": "collision"
+ },
+ {
+  "file": "engine/gui/play.js",
+  "system": "gui",
+  "from": "new_effects67.js"
+ },
+ {
+  "file": "engine/player/play3.js",
+  "system": "player",
+  "from": "new_effects67.js"
+ },
+ {
+  "file": "engine/gui/play2.js",
+  "system": "gui",
+  "from": "new_effects67.js"
+ },
+ {
+  "file": "engine/player/play4.js",
+  "system": "player",
+  "from": "new_effects67.js"
+ },
+ {
+  "file": "engine/collision/physics2.js",
+  "system": "collision",
+  "from": "new_effects67.js"
+ },
+ {
+  "file": "engine/vehicles/ge_car.js",
+  "system": "vehicles"
+ },
+ {
+  "file": "engine/vehicles/car_data.js",
+  "system": "vehicles"
+ },
+ {
+  "file": "engine/vehicles/car_system.js",
+  "system": "vehicles"
+ },
+ {
+  "file": "engine/camera/ge_cams.js",
+  "system": "camera"
+ },
+ {
+  "file": "engine/camera/rigs_lib.js",
+  "system": "camera"
+ },
+ {
+  "file": "engine/camera/rigs_follow.js",
+  "system": "camera"
+ },
+ {
+  "file": "engine/camera/rigs_track.js",
+  "system": "camera"
+ },
+ {
+  "file": "engine/camera/rigs_director.js",
+  "system": "camera"
+ },
+ {
+  "file": "engine/camera/rigs_system.js",
+  "system": "camera"
+ },
+ {
+  "file": "engine/camera/ge_gamecams.js",
+  "system": "camera"
+ },
+ {
+  "file": "engine/water/ge_falls.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/water/falls_shaders.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/water/falls_system.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/water/fall_lens.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/water/sea_boat.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/water/sea_boat_shaders.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/water/sea_boat_system.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/camera/free_fly.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/camera/pe_taps.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/water/sea_wake.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/water/ocean_surface.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/water/sea_spray.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/assets/pe_assets.js",
+  "system": "assets"
+ },
+ {
+  "file": "engine/models/pe_models.js",
+  "system": "models"
+ },
+ {
+  "file": "engine/assets/pe_textures.js",
+  "system": "assets"
+ },
+ {
+  "file": "engine/assets/pe_targets.js",
+  "system": "assets"
+ },
+ {
+  "file": "engine/renderer/pe_texcap_sys.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/assets/pe_shader_mgr.js",
+  "system": "assets"
+ },
+ {
+  "file": "engine/assets/pe_material_mgr.js",
+  "system": "assets"
+ },
+ {
+  "file": "engine/models/pe_anim.js",
+  "system": "models"
+ },
+ {
+  "file": "engine/models/anim_test.js",
+  "system": "models"
+ },
+ {
+  "file": "engine/sound/pe_sound_bank.js",
+  "system": "sound"
+ },
+ {
+  "file": "engine/sound/pe_sound.js",
+  "system": "sound"
+ },
+ {
+  "file": "engine/camera/pe_lens.js",
+  "system": "camera"
+ },
+ {
+  "file": "engine/renderer/pe_glstate.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/renderer/pe_drawsort.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/lighting/pe_lights.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/lighting/street_lamps.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/lighting/pe_deferred.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/lighting/pe_clusters.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/lighting/pe_lightmap.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/lighting/pe_ssao.js",
+  "system": "lighting"
+ },
+ {
+  "file": "engine/renderer/pe_ssr.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/renderer/pe_rtrace.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/water/water_reflfix.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/renderer/pe_frametime.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/sound/pe_sound_world.js",
+  "system": "sound"
+ },
+ {
+  "file": "engine/sound/pe_steps.js",
+  "system": "sound"
+ },
+ {
+  "file": "engine/sound/pe_sound_synth.js",
+  "system": "sound"
+ },
+ {
+  "file": "engine/sound/pe_sound_worklet.js",
+  "system": "sound"
+ },
+ {
+  "file": "engine/renderer/pe_prewarm.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/renderer/pe_costs.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/renderer/pe_gpu_test.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/renderer/pe_overdraw.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/renderer/pe_webgpu.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/renderer/pe_emissive.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/materials/pe_emissive_mat.js",
+  "system": "materials"
+ },
+ {
+  "file": "engine/renderer/pe_post.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/renderer/pe_post_audit.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/renderer/pe_grade.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/living/pe_fauna.js",
+  "system": "living"
+ },
+ {
+  "file": "engine/gui/pe_access.js",
+  "system": "gui"
+ },
+ {
+  "file": "engine/core/pe_commands.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/terrain/terrain_iface.js",
+  "system": "terrain"
+ },
+ {
+  "file": "engine/water/water_iface.js",
+  "system": "water"
+ },
+ {
+  "file": "engine/renderer/pe_velocity.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/renderer/pe_taa_sharp.js",
+  "system": "renderer"
+ },
+ {
+  "file": "engine/core/pe_heavy_jobs.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/core/pe_bg_jobs.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/_template/system.js",
+  "system": "core"
+ },
+ {
+  "file": "engine/main.js",
+  "system": "core"
+ }
+]

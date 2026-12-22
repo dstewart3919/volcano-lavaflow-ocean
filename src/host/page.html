@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="theme-color" content="#07080b">
+<style>
+{{css}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="top"><label class="dbg" title="Read-outs, the event log and profiling. Off, none of them run."><input type="checkbox" id="dbg">Debug</label><div class="chips" id="chips"></div></div>
+<div id="panel"></div>
+<button id="toggle">Tweak</button>
+<div id="hud"></div>
+<div id="err"></div>
+<div id="modal" hidden><div class="box">
+ <h3>Preset JSON</h3>
+ <p class="blurb">Copy this into a project, or paste a saved preset and press Apply.</p>
+ <textarea id="json" spellcheck="false"></textarea>
+ <div class="btns"><button class="btn" id="mApply">Apply</button><button class="btn" id="mCopy">Copy</button><button class="btn" id="mClose">Close</button><span class="blurb" id="mMsg" style="align-self:center;margin:0"></span></div>
+</div></div>
+{{body}}
+{{scripts}}
+</body>
+</html>
