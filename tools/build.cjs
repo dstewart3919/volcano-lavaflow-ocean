@@ -12,7 +12,8 @@ const APPS = {
   volcano: { page: 'index.html', title: 'Volcano: lava into the ocean', files: ['src/volcano/app.js', 'src/volcano/world.js', 'src/volcano/lava_sim.js', 'src/volcano/lava_draw.js', 'src/volcano/steam.js', 'src/volcano/system.js'], body: 'src/volcano/ui.html', css: 'src/volcano/ui.css' }
 };
 const man = JSON.parse(rd('src/engine/manifest.json')).map(m => 'src/' + m.file), main = man.filter(f => /\/main\.js$/.test(f)), eng = man.filter(f => !main.includes(f));
-const join = l => l.map(f => rd(f)).join('\n') + '\n', v = {};
+const PATCH = require('../src/host/engine-patches.cjs'), patched = f => PATCH.filter(p => p.file === f).reduce((t, p) => { const n = t.split(p.find).length - 1; if (n !== 1) throw new Error(`engine patch matches ${n} times in ${f}: ${p.why}`); return t.replace(p.find, () => p.put); }, rd(f));
+const join = l => l.map(patched).join('\n') + '\n', v = {};
 const put = (f, t) => { fs.mkdirSync(path.dirname(path.join(R, f)), { recursive: true }); fs.writeFileSync(path.join(R, f), t); v[f] = crypto.createHash('md5').update(t).digest('hex').slice(0, 8); console.log(f.padEnd(18), (t.length / 1024).toFixed(0) + ' KB'); };
 put('dist/core.js', rd('src/host/page-core.js'));
 put('dist/engine.js', rd('src/lib/engine-lib.js') + '\n' + join(eng));
