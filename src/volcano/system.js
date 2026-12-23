@@ -5,6 +5,7 @@
      ground    every few seconds the new rock is read back on the terrain grid and becomes real ground: the sea's shore and foam follow it, plants on it go,
                collision and the walking map see it (GameEngine.terrainChanged)
      light     up to eight point lights follow the hottest parts of the flow (light manager), so rock, land and steam round it are lit
+     air       the air over the hot parts glows and wavers (lava_air.js), drawn before the steam
      wind      steam drifts with the engine's one global wind
    Settings: group Lava flow. Commands: lava reset | lava (report). Needs: terrain, water, lights, tiers.
    ===================================================================== */
@@ -14,6 +15,9 @@ const VOLC_SET = {
   lavaRun: [1, .2, 3, .05, 'Runniness (\u00d7)'],
   lavaCool: [1, .1, 4, .05, 'Cooling (\u00d7)'],
   lavaGlow: [1, .2, 3, .05, 'Glow (\u00d7)'],
+  lavaAir: [1, 0, 4, .05, 'Volumetric glow: the air over the lava (\u00d7, 0 = off)'],
+  lavaAirH: [14, 4, 40, 1, 'Volumetric glow: how high it reaches (m)'],
+  lavaShimmer: [1, 0, 3, .05, 'Heat shimmer over the lava (\u00d7)'],
   lavaLights: { v: true, label: 'The flow lights the land round it' },
   lavaSteam: [1, 0, 2, .05, 'Steam and gas (\u00d7)'],
   lavaSpatter: { v: true, label: 'Fountain in the vent, bursts at the shore' },
@@ -36,11 +40,14 @@ class VolcanoSystem extends PESystem {
         S.mirror(X);
       }, passLava(X) {
         S.draw(X);
+      }, passLavaAir(X) {
+        S.drawAir(X);
       }, passLavaSteam(X) {
         S.drawSteam(X);
       } });
     Predator.pass({ fn: 'passLavaMirror', sys: 'volcano', label: 'lava: joins the sea\'s mirror picture', reads: 'world', makes: 'world', at: 79 });
     Predator.pass({ fn: 'passLava', sys: 'volcano', label: 'lava and the rock it makes', reads: 'P g geoOn VP U', makes: '', at: 100.8 });
+    Predator.pass({ fn: 'passLavaAir', sys: 'volcano', label: 'volumetric glow over the lava', reads: 'P w h fin geoOn U cam eye aspect zoom', makes: '', at: 112.4 }); /* before the steam: the steam stands in front of it */
     Predator.pass({ fn: 'passLavaSteam', sys: 'volcano', label: 'steam, gas, spatter', reads: 'P g fin geoOn VP U cam eye', makes: '', at: 112.5 });
     R.commands.on('lava', a => {
       if (a === 'reset')
@@ -62,6 +69,7 @@ class VolcanoSystem extends PESystem {
       this.sim = new LavaSim(n, VOLC.size, VOLC.x0, VOLC.z0);
       this.face = new LavaDraw();
       const t = GE_TIERS.indexOf(this.R.tiers.now);
+      this.air = new LavaAir(t <= 0 ? 14 : t <= 1 ? 18 : t <= 2 ? 24 : 32);
       this.rows = t <= 1 ? 160 : 320;
       this.steam = new VolcSteam(t <= 0 ? 130 : t <= 1 ? 180 : t <= 2 ? 240 : 340);
     }
@@ -285,6 +293,13 @@ class VolcanoSystem extends PESystem {
     this.face.draw(this.sim, { ...X.U, uVP: X.VP }, this.opt(X.P));
     if (this.G.pm)
       this.G.pm('lava');
+  }
+  drawAir(X) {
+    if (!this.on(X) || !X.fin || (X.P.lavaAir ?? 1) <= 0)
+      return;
+    this.air.draw(X, X.U, this.sim, this.hot, this.face.T[1], X.P);
+    if (this.G.pm)
+      this.G.pm('lava air');
   }
   drawSteam(X) {
     if (!this.on(X) || !X.fin || (X.P.lavaSteam ?? 1) <= 0 && X.P.lavaSpatter === false)

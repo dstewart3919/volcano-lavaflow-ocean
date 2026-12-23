@@ -15,7 +15,7 @@ Lava runs from a crater down to the sea, cools as it goes, builds its own banks,
 - `src/engine/` the Predator Engine, file for file from fx-lab. Do not edit it here.
 - `src/lib/engine-lib.js` the 0.9 MB of fx-lab's 19 MB effects library that the engine really uses (generated).
 - `src/host/` the page round the engine: WebGL helpers, settings panel, main loop, and `engine-patches.cjs`, fixes the engine needs that are not in fx-lab yet.
-- `src/volcano/` the demo: `world.js` island, `lava_sim.js` flow and cooling, `lava_draw.js` surface, `steam.js` steam and spatter, `haze.js`, `system.js` ties it to the engine, `app.js` settings and views.
+- `src/volcano/` the demo: `world.js` island, `lava_sim.js` flow and cooling, `lava_draw.js` surface, `lava_air.js` volumetric glow and heat shimmer (after FX Lab's Magma), `steam.js` steam and spatter, `haze.js`, `system.js` ties it to the engine, `app.js` settings and views.
 - `dist/` built files.
 
 ## Commands
