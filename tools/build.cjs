@@ -9,7 +9,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const R = path.resolve(__dirname, '..'), rd = f => fs.readFileSync(path.join(R, f), 'utf8');
 const APPS = {
   bare: { page: 'engine.html', title: 'Predator Engine: bare template', files: ['src/host/app.js'] },
-  volcano: { page: 'index.html', title: 'Volcano: lava into the ocean', files: ['src/volcano/app.js', 'src/volcano/world.js', 'src/volcano/lava_sim.js', 'src/volcano/lava_draw.js', 'src/volcano/steam.js', 'src/volcano/system.js'], body: 'src/volcano/ui.html', css: 'src/volcano/ui.css' }
+  volcano: { page: 'index.html', title: 'Volcano: lava into the ocean', files: ['src/volcano/app.js', 'src/volcano/world.js', 'src/volcano/lava_sim.js', 'src/volcano/lava_draw.js', 'src/volcano/steam.js', 'src/volcano/system.js', 'src/volcano/haze.js'], body: 'src/volcano/ui.html', css: 'src/volcano/ui.css' }
 };
 const man = JSON.parse(rd('src/engine/manifest.json')).map(m => 'src/' + m.file), main = man.filter(f => /\/main\.js$/.test(f)), eng = man.filter(f => !main.includes(f));
 const PATCH = require('../src/host/engine-patches.cjs'), patched = f => PATCH.filter(p => p.file === f).reduce((t, p) => { const n = t.split(p.find).length - 1; if (n !== 1) throw new Error(`engine patch matches ${n} times in ${f}: ${p.why}`); return t.replace(p.find, () => p.put); }, rd(f));

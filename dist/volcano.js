@@ -2,15 +2,24 @@ window.PE_ENGINE_VERSION="v191";
 /* Volcano · what the demo asks of the engine: the world, the time of day, the camera, and which of the engine's own extras stay off. */
 const VOLC_VIEWS = {
   Shore: { camMode: 'Orbit', tx: -30, tz: 84, ty: 3, camDist: 118, pitch: 9, orbit: .42, autoOrbit: 0, fov: 50 },
-  'Sea entry': { camMode: 'Orbit', tx: -28, tz: 92, ty: 0, camDist: 46, pitch: 13, orbit: .62, autoOrbit: 0, fov: 50 },
+  Entry: { camMode: 'Orbit', tx: -28, tz: 92, ty: 0, camDist: 46, pitch: 13, orbit: .62, autoOrbit: 0, fov: 50 },
   Volcano: { camMode: 'Orbit', tx: -30, tz: 10, ty: 0, camDist: 330, pitch: 21, orbit: .5, autoOrbit: 0, fov: 50 },
   Crater: { camMode: 'Orbit', tx: -30, tz: -78, ty: 2, camDist: 74, pitch: 36, orbit: .35, autoOrbit: 0, fov: 50 }
 };
-const VOLC_HOURS = { Dusk: 18.9, Night: 22.5, Day: 15.2 };
+/* a phone held upright sees a narrow slice: stand further back */
+if (innerWidth < innerHeight)
+  for (const v of Object.values(VOLC_VIEWS)) {
+    v.camDist = Math.round(v.camDist * 1.5);
+    v.pitch += 3;
+    v.orbit *= .4;
+  }
+const VOLC_HOURS = { Dusk: 19.1, Night: 22.5, Day: 15.2 };
+Object.assign(GameEngine, { name: 'Lava into the ocean', tag: 'Predator Engine · lava flow',
+  blurb: 'Lava runs from the crater, cools as it goes, builds its own banks and freezes into new land where it meets the sea. The Lava flow group below changes how it behaves; every other engine setting is here too. Drag to look round, pinch to zoom.' });
 window.PE_APP = {
   id: 'volcano', title: 'Volcano', engine: window.PE_ENGINE_VERSION,
-  fx: { world: 'Volcano: lava into the ocean', seed: 7, span: 640, oceanDepth: 34, hour: VOLC_HOURS.Dusk, ...VOLC_VIEWS.Shore, windSpeed: 7, wind: 20, waveH: .45,
-    orbFx: 'Off (plain material)', onEffect: false, floaters: false, lavaSet: 'Moon and planet surface', erosion: .2, lapse: .08, autoExpKey: .2, rockSet: 'Granite rock face', rockMix: 'Boulders', plantMix: true, treeSpread: .8, props: false, boat: false, streetLamps: false, falls: false },
+  fx: { world: 'Volcano: lava into the ocean', seed: 7, span: 640, oceanDepth: 34, hour: VOLC_HOURS.Dusk, ...VOLC_VIEWS.Shore, seaModel: 'FFT ocean (sea state)', seaForce: 3, fog: .12, windSpeed: 7, wind: -160, waveH: .45,
+    orbFx: 'Off (plain material)', onEffect: false, floaters: false, lavaSet: 'Moon and planet surface', erosion: .2, lapse: .08, autoExpKey: .22, rockSet: 'Granite rock face', rockMix: 'Boulders', plantMix: true, treeSpread: .8, props: false, boat: false, streetLamps: false, falls: false },
   post: { bloom: .55 },
   ready() {
     const $q = s => document.querySelector(s), go = o => { Object.assign(state.game_engine.fx, o); refresh(Object.keys(o)); save(); }, row = (sel, list, cur, fn) => {
@@ -219,7 +228,7 @@ void main(){
   if(dv<uVent.z){ h+=uRate*uDt; T=mix(T,1.,.2); K=mix(K,1.,.05); age=0.; }
   float sp=length(vel), top=y0+s.z+h, cool=uCool*uDt;
   /* skin: loses heat fast, is torn open and renewed from below where it moves */
-  if(h>.005){ K-=cool*(.05*K*K*K*K+.045*K); K+=(T-K)*uDt*(.02+.11*min(sp,5.)); T-=cool*.0030*(.25+.75*K)/max(h,.22); }
+  if(h>.005){ K-=cool*(.05*K*K*K*K+.045*K); K+=(T-K)*uDt*(.011+.10*min(sp,5.)); T-=cool*.0030*(.25+.75*K)/max(h,.22); }
   else { K-=cool*.05*K; T=min(T,K+.25); T-=cool*.03*T; }
   /* the sea: a wave line that comes and goes */
   float sea=uTide+.28*sin(uTime*1.1+w.x*.09+w.y*.05)+.16*sin(uTime*1.9-w.x*.17);
@@ -598,7 +607,7 @@ class VolcSteam {
     const R = Math.random, rate = this.tot > .02 ? Math.min(this.max / 8, 4 + this.tot * 1.1) * o.steam : 0;
     for (this.acc[0] += rate * dt; this.acc[0] >= 1; this.acc[0]--) {
       const e = this.pick(), k = Math.min(1, .35 + e.w * .12);
-      this.puff(e.x + (R() - .5) * 9, Math.max(e.y, 0) + .5 + R(), e.z + (R() - .5) * 9, { vx: (R() - .5) * 2, vy: 2.6 + R() * 2.6 + k * 1.5, vz: (R() - .5) * 2, life: 5.5 + R() * 4.5, s0: 1.3 + R() * 1.4, s1: 8 + 9 * k + R() * 4, a: .34 + .3 * k, heat: .55 * k + .12 });
+      this.puff(e.x + (R() - .5) * 9, Math.max(e.y, 0) + .5 + R(), e.z + (R() - .5) * 9, { vx: (R() - .5) * 2, vy: 2.6 + R() * 2.6 + k * 1.5, vz: (R() - .5) * 2, life: 5.5 + R() * 4.5, s0: 1.3 + R() * 1.4, s1: 7 + 7 * k + R() * 4, a: .2 + .22 * k, heat: .5 * k + .1 });
     }
     /* gas from the crater */
     for (this.acc[1] += (o.power > .02 ? 3.2 : 1) * o.steam * dt; this.acc[1] >= 1; this.acc[1]--)
@@ -618,7 +627,7 @@ class VolcSteam {
         this.clot(e.x, Math.max(e.y, 0) + .4, e.z, Math.cos(a) * h * f, (6 + R() * 9) * f, Math.sin(a) * h * f + 1.5, .08 + R() * R() * .26, 1.6 + R() * 1.5);
       }
       for (let i = 0; i < 5; i++)
-        this.puff(e.x + (R() - .5) * 4, Math.max(e.y, 0) + 1, e.z + (R() - .5) * 4, { vx: (R() - .5) * 5, vy: 7 + R() * 5, vz: (R() - .5) * 5, life: 4 + R() * 3, s0: 2, s1: 13 + R() * 6, a: .62, heat: .8 });
+        this.puff(e.x + (R() - .5) * 4, Math.max(e.y, 0) + 1, e.z + (R() - .5) * 4, { vx: (R() - .5) * 5, vy: 7 + R() * 5, vz: (R() - .5) * 5, life: 4 + R() * 3, s0: 2, s1: 13 + R() * 6, a: .5, heat: .8 });
     }
     const W = o.wind;
     for (const p of this.A) {
@@ -701,7 +710,8 @@ const VOLC_SET = {
   lavaLights: { v: true, label: 'The flow lights the land round it' },
   lavaSteam: [1, 0, 2, .05, 'Steam and gas (\u00d7)'],
   lavaSpatter: { v: true, label: 'Fountain in the vent, bursts at the shore' },
-  lavaLand: { v: true, label: 'Cooled lava becomes real ground (shoreline, collision)' }
+  lavaLand: { v: true, label: 'Cooled lava becomes real ground (shoreline, collision)' },
+  hazeSky: { v: true, label: 'Haze takes its colour from the sky on screen (off = by the hour)' }
 };
 GameEngine.schema = { 'Lava flow': VOLC_SET, ...GameEngine.schema };
 class VolcanoSystem extends PESystem {
@@ -714,7 +724,7 @@ class VolcanoSystem extends PESystem {
   init(R) {
     this.R = R;
     const S = this;
-    R.core.step('volcano', 'lava: flow, cool, freeze; steam and spatter; the ground it makes', (dt, t, P) => S.update(dt, P), 60);
+    R.core.step('volcano', 'lava: flow, cool, freeze; steam and spatter; the ground it makes', (dt, t, P) => S.update(dt, P), 35); /* before the water's step (40): new ground and the water over it change in the same frame */
     Object.assign(GameEngine, { passLavaMirror(X) {
         S.mirror(X);
       }, passLava(X) {
@@ -912,7 +922,7 @@ class VolcanoSystem extends PESystem {
       for (let i = 1; i < 127; i++) {
         const q = j * 128 + i, so = a[q * 4], c = (oj + j) * N + oi + i, b = this.base[c];
         vol += so;
-        if (b < 0 && b + so > 0)
+        if (b < 0 && b + so + a[q * 4 + 1] > .1)
           area++;
         if (so - this.top[q] < .12 || so < .15)
           continue;
@@ -985,4 +995,77 @@ class VolcanoSystem extends PESystem {
   }
 }
 Predator.auto(VolcanoSystem, 'Volcano');
+
+/* =====================================================================
+   Volcano · haze that matches the sky (src/volcano/haze.js): class SkyHaze (SkyHazeSys).
+   The engine tints distance with one colour worked out from the hour. Near sunset that formula parts from the clouds and sky actually on screen, and the far sea
+   fades to blue or black against a pink sky. Here a strip of the finished sky picture just above the horizon is read back (one row of pixels, a few times a second, no
+   stall) and, eased, used as the haze colour. Setting hazeSky (group Lava flow); off = the engine's own colour.
+   ===================================================================== */
+class SkyHaze extends PESystem {
+  static key = 'skyHaze';
+  static needs = [];
+  constructor() {
+    super('volcano.haze', { label: 'Haze colour from the sky picture', file: 'volcano/haze.js', groups: ['Lava flow'] });
+    Object.assign(this, { c: null, want: null, rd: null, n: 0 });
+  }
+  init(R) {
+    this.R = R;
+    const S = this;
+    Object.assign(GameEngine, { passSkyHaze(X) {
+        S.run(X);
+      } });
+    Predator.pass({ fn: 'passSkyHaze', sys: 'volcano.haze', label: 'haze colour from the sky', reads: 'P U cam zoom', makes: 'U', at: 78 });
+  }
+  run(X) {
+    if (X.P.hazeSky === false || !X.U || !X.buf || !X.buf.sky) {
+      this.c = this.want = null;
+      return;
+    }
+    this.poll();
+    if (!this.rd && (this.n++ % 12 === 0 || !this.want))
+      this.read(X);
+    if (this.want) {
+      this.c = this.c ? this.c.map((v, i) => v + (this.want[i] - v) * .06) : this.want.slice();
+      X.U.uFogC = this.c;
+    }
+  }
+  read(X) {
+    const f = X.cam.f, u = X.cam.u, l = Math.hypot(f[0], f[2]);
+    if (l < .05)
+      return;
+    const y = .5 + .5 * ((u[0] * f[0] + u[2] * f[2]) / l) / l * X.zoom, s = X.buf.sky, row = Math.round((y + .02) * s.h);
+    if (row < 1 || row > s.h - 2)
+      return; /* the horizon is off the screen: the last colour stays */
+    const b = gl.createBuffer(), w = Math.min(s.w, 256);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, s.fb);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b);
+    gl.bufferData(gl.PIXEL_PACK_BUFFER, w * 16, gl.STREAM_READ);
+    gl.readPixels((s.w - w) >> 1, row, w, 1, gl.RGBA, gl.FLOAT, 0);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    this.rd = { b, w, s: gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) };
+  }
+  poll() {
+    const r = this.rd;
+    if (!r)
+      return;
+    const st = gl.clientWaitSync(r.s, 0, 0);
+    if (st !== gl.ALREADY_SIGNALED && st !== gl.CONDITION_SATISFIED)
+      return;
+    const d = new Float32Array(r.w * 4), a = [0, 0, 0];
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, r.b);
+    gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, d);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    gl.deleteBuffer(r.b);
+    gl.deleteSync(r.s);
+    this.rd = null;
+    for (let i = 0; i < r.w; i++)
+      for (let k = 0; k < 3; k++)
+        a[k] += Math.min(d[i * 4 + k], 3) / r.w; /* the sun's own disc does not count */
+    if (a.every(isFinite))
+      this.want = a;
+  }
+}
+Predator.auto(SkyHaze, 'SkyHazeSys');
 

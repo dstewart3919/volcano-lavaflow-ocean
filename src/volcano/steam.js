@@ -88,7 +88,7 @@ class VolcSteam {
     const R = Math.random, rate = this.tot > .02 ? Math.min(this.max / 8, 4 + this.tot * 1.1) * o.steam : 0;
     for (this.acc[0] += rate * dt; this.acc[0] >= 1; this.acc[0]--) {
       const e = this.pick(), k = Math.min(1, .35 + e.w * .12);
-      this.puff(e.x + (R() - .5) * 9, Math.max(e.y, 0) + .5 + R(), e.z + (R() - .5) * 9, { vx: (R() - .5) * 2, vy: 2.6 + R() * 2.6 + k * 1.5, vz: (R() - .5) * 2, life: 5.5 + R() * 4.5, s0: 1.3 + R() * 1.4, s1: 8 + 9 * k + R() * 4, a: .34 + .3 * k, heat: .55 * k + .12 });
+      this.puff(e.x + (R() - .5) * 9, Math.max(e.y, 0) + .5 + R(), e.z + (R() - .5) * 9, { vx: (R() - .5) * 2, vy: 2.6 + R() * 2.6 + k * 1.5, vz: (R() - .5) * 2, life: 5.5 + R() * 4.5, s0: 1.3 + R() * 1.4, s1: 7 + 7 * k + R() * 4, a: .2 + .22 * k, heat: .5 * k + .1 });
     }
     /* gas from the crater */
     for (this.acc[1] += (o.power > .02 ? 3.2 : 1) * o.steam * dt; this.acc[1] >= 1; this.acc[1]--)
@@ -108,7 +108,7 @@ class VolcSteam {
         this.clot(e.x, Math.max(e.y, 0) + .4, e.z, Math.cos(a) * h * f, (6 + R() * 9) * f, Math.sin(a) * h * f + 1.5, .08 + R() * R() * .26, 1.6 + R() * 1.5);
       }
       for (let i = 0; i < 5; i++)
-        this.puff(e.x + (R() - .5) * 4, Math.max(e.y, 0) + 1, e.z + (R() - .5) * 4, { vx: (R() - .5) * 5, vy: 7 + R() * 5, vz: (R() - .5) * 5, life: 4 + R() * 3, s0: 2, s1: 13 + R() * 6, a: .62, heat: .8 });
+        this.puff(e.x + (R() - .5) * 4, Math.max(e.y, 0) + 1, e.z + (R() - .5) * 4, { vx: (R() - .5) * 5, vy: 7 + R() * 5, vz: (R() - .5) * 5, life: 4 + R() * 3, s0: 2, s1: 13 + R() * 6, a: .5, heat: .8 });
     }
     const W = o.wind;
     for (const p of this.A) {

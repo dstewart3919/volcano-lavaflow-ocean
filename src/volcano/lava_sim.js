@@ -51,7 +51,7 @@ void main(){
   if(dv<uVent.z){ h+=uRate*uDt; T=mix(T,1.,.2); K=mix(K,1.,.05); age=0.; }
   float sp=length(vel), top=y0+s.z+h, cool=uCool*uDt;
   /* skin: loses heat fast, is torn open and renewed from below where it moves */
-  if(h>.005){ K-=cool*(.05*K*K*K*K+.045*K); K+=(T-K)*uDt*(.02+.11*min(sp,5.)); T-=cool*.0030*(.25+.75*K)/max(h,.22); }
+  if(h>.005){ K-=cool*(.05*K*K*K*K+.045*K); K+=(T-K)*uDt*(.011+.10*min(sp,5.)); T-=cool*.0030*(.25+.75*K)/max(h,.22); }
   else { K-=cool*.05*K; T=min(T,K+.25); T-=cool*.03*T; }
   /* the sea: a wave line that comes and goes */
   float sea=uTide+.28*sin(uTime*1.1+w.x*.09+w.y*.05)+.16*sin(uTime*1.9-w.x*.17);

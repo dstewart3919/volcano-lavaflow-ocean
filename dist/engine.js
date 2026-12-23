@@ -9826,6 +9826,10 @@ function geUse(P, uni) {
       continue;
     const v = uni[k];
     if (v && v.tex) {
+      if (unit === 10 && L.uCubeA)
+        unit = 12;
+      if (unit === 12 && L.uSkyCube)
+        unit = 13;
       if (unit === 13)
         unit = 15; /* 13 and 14 are bound by hand (the ground's material arrays) */
       gl.activeTexture(gl.TEXTURE0 + unit);

@@ -60,7 +60,7 @@ select{width:100%;background:#16171d;color:var(--txt);border:1px solid var(--lin
 #modal[hidden]{display:none}
 #modal .box{background:#111218;border:1px solid var(--line);border-radius:12px;padding:16px;width:min(560px,100%)}
 /* the lava demo's own controls */
-#vui{position:fixed;left:0;bottom:0;z-index:2;padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px;align-items:flex-start;pointer-events:none;max-width:calc(100% - 96px)}
+#vui{position:fixed;left:0;bottom:0;z-index:2;padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px;align-items:flex-start;pointer-events:none;max-width:100%}
 #vui .vr{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 #vui button,#vui label,#vui .seg{pointer-events:auto}
 #vui button{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:rgba(16,14,15,.66);color:var(--txt);font:inherit;cursor:pointer}
@@ -69,7 +69,8 @@ select{width:100%;background:#16171d;color:var(--txt);border:1px solid var(--lin
 #vui .seg button{border:0;border-radius:0;background:none}
 #vui .seg button.on{background:var(--acc);color:#140900;font-weight:600}
 #vui label{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:rgba(16,14,15,.66)}
-#vPow{width:92px}
+#vPow{width:84px}
+#vui button{white-space:nowrap}
 #vStat{font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #000;font-weight:600}
 #hud{bottom:auto;top:40px}
 body.open #vui{display:none}
@@ -92,13 +93,13 @@ body.open #vui{display:none}
 <div id="vui">
  <div id="vStat">Building the island…</div>
  <div class="vr"><div class="seg" id="vView"></div></div>
- <div class="vr"><div class="seg" id="vHour"></div><label>Eruption<input id="vPow" type="range" min="0" max="2.5" step=".05" aria-label="Eruption strength"></label></div>
- <div class="vr"><button id="vPause">Pause</button><button id="vReset">Erupt again</button></div>
+ <div class="vr"><div class="seg" id="vHour"></div><button id="vPause">Pause</button></div>
+ <div class="vr"><label>Eruption<input id="vPow" type="range" min="0" max="2.5" step=".05" aria-label="Eruption strength"></label><button id="vReset">Restart</button></div>
 </div>
 
 <script src="dist/core.js?v=4b90f709"></script>
-<script src="dist/engine.js?v=c2de1b37"></script>
-<script src="dist/volcano.js?v=ba27fd4a"></script>
+<script src="dist/engine.js?v=731d2fe9"></script>
+<script src="dist/volcano.js?v=c66c36af"></script>
 <script src="dist/boot.js?v=0c31a082"></script>
 </body>
 </html>

@@ -17,7 +17,8 @@ const VOLC_SET = {
   lavaLights: { v: true, label: 'The flow lights the land round it' },
   lavaSteam: [1, 0, 2, .05, 'Steam and gas (\u00d7)'],
   lavaSpatter: { v: true, label: 'Fountain in the vent, bursts at the shore' },
-  lavaLand: { v: true, label: 'Cooled lava becomes real ground (shoreline, collision)' }
+  lavaLand: { v: true, label: 'Cooled lava becomes real ground (shoreline, collision)' },
+  hazeSky: { v: true, label: 'Haze takes its colour from the sky on screen (off = by the hour)' }
 };
 GameEngine.schema = { 'Lava flow': VOLC_SET, ...GameEngine.schema };
 class VolcanoSystem extends PESystem {
@@ -30,7 +31,7 @@ class VolcanoSystem extends PESystem {
   init(R) {
     this.R = R;
     const S = this;
-    R.core.step('volcano', 'lava: flow, cool, freeze; steam and spatter; the ground it makes', (dt, t, P) => S.update(dt, P), 60);
+    R.core.step('volcano', 'lava: flow, cool, freeze; steam and spatter; the ground it makes', (dt, t, P) => S.update(dt, P), 35); /* before the water's step (40): new ground and the water over it change in the same frame */
     Object.assign(GameEngine, { passLavaMirror(X) {
         S.mirror(X);
       }, passLava(X) {
@@ -228,7 +229,7 @@ class VolcanoSystem extends PESystem {
       for (let i = 1; i < 127; i++) {
         const q = j * 128 + i, so = a[q * 4], c = (oj + j) * N + oi + i, b = this.base[c];
         vol += so;
-        if (b < 0 && b + so > 0)
+        if (b < 0 && b + so + a[q * 4 + 1] > .1)
           area++;
         if (so - this.top[q] < .12 || so < .15)
           continue;
