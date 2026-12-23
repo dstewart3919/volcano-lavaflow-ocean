@@ -27,12 +27,12 @@ const LAIR_FS = () => GE_HEAD + `in vec2 vUv; layout(location=0) out vec4 o; ${G
     for(int i=0;i<40;i++){ if(float(i)>=uSteps) break; float u=(float(i)+j)/uSteps, k=1.-u; float t=t1-L*k*k, dt=2.*k*L/uSteps; vec3 p=uEye+rd*t;   /* denser toward the ground */
       vec2 q=(p.xz-uGrid.xy)/uGrid.z, e=min(q,1.-q); vec2 n=texture(uN,q).xy, w=texture(uW,q).xy; float in1=smoothstep(0.,.04,min(e.x,e.y));
       float hw=max(p.y-w.y/max(w.x,1e-4),0.), hn=max(p.y-n.y/max(n.x,1e-4),0.);
-      float near=n.x*n.x*exp(-hn/(uAir.y*.32))*2.2, far=w.x*exp(-hw/uAir.y)*.85, d=(near+far)*in1; hot+=far*dt; if(d<.002) continue;
+      float near=n.x*n.x*exp(-hn/(uAir.y*.32))*2.2, far=w.x*exp(-hw/uAir.y)*.6, d=(near+far)*in1; hot+=far*dt; if(d<.002) continue;
       float m=texture(uT1,vec2(p.x+p.z*.6,p.y*.8-uTime*1.7)*.021).b*.6+texture(uT1,vec2(p.z-p.x*.5,p.y*.7-uTime*2.6)*.047+.4).a*.4; m=.35+1.3*smoothstep(.25,.8,m);
       vec3 c=mix(vec3(.45,.03,.004),vec3(1.1,.26,.02),smoothstep(0.,.6,d)); acc+=c*(d*m*dt*exp(-t*.0012)); }
     /* over the lava's own face the glow is held back (as Magma does over its rock), so the dark crust and cracks stay readable; soft, since the map is */
-    if(D<5e4){ vec2 q=((uEye+rd*D).xz-uGrid.xy)/uGrid.z; if(all(greaterThan(q,vec2(0.)))&&all(lessThan(q,vec2(1.)))) acc*=mix(1.,.3,smoothstep(.12,.6,texture(uN,q).x)); }
-    acc*=uAir.x*.13; acc/=1.+dot(acc,vec3(.3,.5,.2))*.22;   /* looking along the flow it glows, it does not burn out */
+    if(D<5e4){ vec2 q=((uEye+rd*D).xz-uGrid.xy)/uGrid.z; if(all(greaterThan(q,vec2(0.)))&&all(lessThan(q,vec2(1.)))) acc*=mix(1.,.08,smoothstep(.12,.6,texture(uN,q).x)); }
+    acc*=uAir.x*.13; acc/=1.+dot(acc,vec3(.3,.5,.2))*.5;   /* looking along the flow it glows, it does not burn out */
     o=vec4(acc*uExp,hot); }`;
 const LAIR_SMOOTH = `#version 300 es
 precision highp float; in vec2 vUv; out vec4 o; uniform sampler2D uL,uScene; uniform vec2 uPx;

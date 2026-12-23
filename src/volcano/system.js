@@ -2,7 +2,7 @@
    Volcano · the controller (src/volcano/system.js): class VolcanoSystem (Volcano), an engine system like any other (Predator.auto).
    Runs the lava (lava_sim.js) at a fixed step, draws it (lava_draw.js) with the solid world, the steam and spatter (steam.js) after the water, and ties them
    to the rest of the engine:
-     ground    every few seconds the new rock is read back on the terrain grid and becomes real ground: the sea's shore and foam follow it, plants on it go,
+     ground    every few seconds the new rock is read back on the terrain grid and becomes real ground: the sea's shore and foam follow it, plants under it burn away,
                collision and the walking map see it (GameEngine.terrainChanged)
      light     up to eight point lights follow the hottest parts of the flow (light manager), so rock, land and steam round it are lit
      air       the air over the hot parts glows and wavers (lava_air.js), drawn before the steam
@@ -10,8 +10,8 @@
    Settings: group Lava flow. Commands: lava reset | lava (report). Needs: terrain, water, lights, tiers.
    ===================================================================== */
 const VOLC_SET = {
-  lavaPower: [1, 0, 3, .01, 'Eruption strength (0 = the vent stops, the flow cools)'],
-  lavaSpeed: [2.5, .25, 4, .05, 'Lava time (\u00d7)'],
+  lavaPower: [1, 0, 3, .01, 'Eruption strength (0 = the vent stops; past 2 the crater runs over its rim)'],
+  lavaSpeed: [2, .25, 4, .05, 'Lava time (\u00d7)'],
   lavaRun: [1, .2, 3, .05, 'Runniness (\u00d7)'],
   lavaCool: [1, .1, 4, .05, 'Cooling (\u00d7)'],
   lavaGlow: [1, .2, 3, .05, 'Glow (\u00d7)'],
@@ -65,16 +65,17 @@ class VolcanoSystem extends PESystem {
   start(G) {
     this.G = G;
     if (!this.sim) {
-      const n = 320;
-      this.sim = new LavaSim(n, VOLC.size, VOLC.x0, VOLC.z0);
-      this.face = new LavaDraw();
       const t = GE_TIERS.indexOf(this.R.tiers.now);
+      this.sim = new LavaSim(t <= 1 ? 256 : 384, VOLC.size, VOLC.x0, VOLC.z0);
+      this.face = new LavaDraw();
       this.air = new LavaAir(t <= 0 ? 14 : t <= 1 ? 18 : t <= 2 ? 24 : 32);
-      this.rows = t <= 1 ? 160 : 320;
+      this.rows = t <= 1 ? 160 : t <= 2 ? 256 : 384;
       this.steam = new VolcSteam(t <= 0 ? 130 : t <= 1 ? 180 : t <= 2 ? 240 : 340);
     }
     this.base = Float32Array.from(this.R.terrain.heights);
-    this.top = new Float32Array(128 * 128);
+    this.baseID = this.G.ID.slice();
+    this.top = new Float32Array(this.sim.L.w * this.sim.L.w);
+    this.burnt = new Uint8Array(this.top.length);
     this.reset0();
   }
   reset0() {
@@ -85,6 +86,10 @@ class VolcanoSystem extends PESystem {
     this.newLand = this.land = this.wetN = 0;
     this.k = 0;
     this.probeT = this.landT = 0;
+    let rim = 0; /* the crater's rim: the lake must be able to rise past it */
+    for (let k = 0; k < 24; k++)
+      rim = Math.max(rim, T.heightAt(VOLC.cx + VOLC.rim * Math.cos(k * .2618), VOLC.cz + VOLC.rim * Math.sin(k * .2618)));
+    this.rimY = rim;
     this.lakeY = T.heightAt(VOLC.cx, VOLC.cz) + 6.4;
   }
   /* the eruption is already under way when the page opens: the channel is running for its first two thirds */
@@ -110,6 +115,8 @@ class VolcanoSystem extends PESystem {
       return;
     const HW = this.R.terrain.heights;
     HW.set(this.base);
+    G.ID.set(this.baseID);
+    this.burnt.fill(0);
     this.top.fill(0);
     G.terrainChanged(VOLC.x0, VOLC.z0, VOLC.x0 + VOLC.size, VOLC.z0 + VOLC.size, { hw: true });
     this.reset0();
@@ -136,11 +143,12 @@ class VolcanoSystem extends PESystem {
     const S = this.sim, h = 1 / 60;
     S.poll();
     /* fixed steps; a slow frame runs at most 8, so a slow device sees slower lava, not a stall */
-    S.acc += Math.min(dt, .1) * (P.lavaSpeed ?? 2.5);
+    S.acc += Math.min(dt, .1) * (P.lavaSpeed ?? 2);
     const n = Math.min(8, Math.floor(S.acc / h));
     S.acc = Math.min(S.acc - n * h, h);
+    const p1 = P.lavaPower ?? 1, pw = p1 + Math.max(0, p1 - 1) ** 2 * 1.1; /* past 1 it climbs faster: near the top the crater runs over on every side */
     if (n > 0) {
-      S.step(n, h, { vent: [VOLC.cx, VOLC.cz, 7], lakeR: VOLC.rim * .8, fill: this.lakeY, rate: .6 * (P.lavaPower ?? 1), run: P.lavaRun ?? 1, cool: P.lavaCool ?? 1 });
+      S.step(n, h, { vent: [VOLC.cx, VOLC.cz, 7], lakeR: VOLC.rim * .8, fill: this.lakeY, rim: this.rimY, rate: .62 * pw, run: P.lavaRun ?? 1, cool: P.lavaCool ?? 1 });
       S.display();
       this.k++;
     }
@@ -229,17 +237,38 @@ class VolcanoSystem extends PESystem {
     if (!this.live())
       return;
     const G = this.G, N = GE_N, HW = this.R.terrain.heights, S = VOLC.span, cell = S / N, oi = Math.round((VOLC.x0 / S + .5) * N), oj = Math.round((VOLC.z0 / S + .5) * N), V = GE_MATS.indexOf('Volcanic');
+    const M = this.sim.L.w;
     if (Math.abs(this.P().span - S) > .5)
       return; /* another world size: the grids do not line up; the lava still runs, the ground stays */
     let x0 = 1e9, x1 = -1, z0 = 1e9, z1 = -1, area = 0, vol = 0;
-    const t0 = performance.now(), done = [];
-    for (let j = 1; j < 127; j++)
-      for (let i = 1; i < 127; i++) {
-        const q = j * 128 + i, so = a[q * 4], c = (oj + j) * N + oi + i, b = this.base[c];
+    const t0 = performance.now(), done = [], burn = new Map();
+    for (let j = 1; j < M - 1; j++)
+      for (let i = 1; i < M - 1; i++) {
+        const q = j * M + i, so = a[q * 4], c = (oj + j) * N + oi + i, b = this.base[c];
         vol += so;
         if (b < 0 && b + so + a[q * 4 + 1] > .1)
           area++;
-        if (so - this.top[q] < .12 || so < .15)
+        if (!this.burnt[q] && so + a[q * 4 + 1] > .22) {
+          this.burnt[q] = 1; /* trees and grass under the flow burn */
+          if (b > 0) {
+            for (let e = 0; e < 4; e++)
+              G.PL[c * 4 + e] = 0;
+            G.PL2[c * 4] = 0;
+            G.PL2[c * 4 + 1] = 0;
+            const k = (j >> 2) * M + (i >> 2);
+            if (!burn.has(k))
+              burn.set(k, { x: 0, z: 0, n: 0 });
+            const B = burn.get(k);
+            B.x += (oi + i + .5) * cell - S / 2;
+            B.z += (oj + j + .5) * cell - S / 2;
+            B.n++;
+            x0 = Math.min(x0, i);
+            x1 = Math.max(x1, i);
+            z0 = Math.min(z0, j);
+            z1 = Math.max(z1, j);
+          }
+        }
+        if (so - this.top[q] < .12 && so - this.top[q] > -.25 || so < .15 && this.top[q] < .15)
           continue;
         done.push(q, c);
         x0 = Math.min(x0, i);
@@ -264,7 +293,7 @@ class VolcanoSystem extends PESystem {
       G.PL2[c * 4 + 1] = 0;
     }
     const X = i => (oi + i + .5) * cell - S / 2, Z = j => (oj + j + .5) * cell - S / 2;
-    G.terrainChanged(X(x0), Z(z0), X(x1), Z(z1), { hw: true });
+    G.terrainChanged(X(x0), Z(z0), X(x1), Z(z1), { hw: true, clear: [...burn.values()].map(b => ({ x: b.x / b.n, z: b.z / b.n, r: 1.6 + 1.25 * Math.sqrt(b.n) })) });
     this.landMs = performance.now() - t0;
   }
   /* ---------- drawing ---------- */
@@ -304,7 +333,7 @@ class VolcanoSystem extends PESystem {
   drawSteam(X) {
     if (!this.on(X) || !X.fin || (X.P.lavaSteam ?? 1) <= 0 && X.P.lavaSpatter === false)
       return;
-    this.steam.draw(X, { ...X.U, uVP: X.VP }, this.face.T[1], X.P.lavaGlow ?? 1);
+    this.steam.draw(X, { ...X.U, uVP: X.VP, uAirW: { tex: this.air.W[0].tex }, uGrid: [this.sim.x0, this.sim.z0, this.sim.size, (X.P.lavaAir ?? 1) > 0 ? 1 : 0] }, this.face.T[1], X.P.lavaGlow ?? 1);
     if (this.G.pm)
       this.G.pm('steam');
   }

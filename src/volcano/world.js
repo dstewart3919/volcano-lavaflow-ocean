@@ -7,8 +7,8 @@
    ===================================================================== */
 const VOLC_WORLD = 'Volcano: lava into the ocean';
 GE_WORLDS.push(VOLC_WORLD);
-/* metres. The simulated square (x0,z0,size) lines up with the terrain grid (span / 256 = 2.5 m), so new land can be handed back cell for cell */
-const VOLC = { span: 640, depth: 34, cx: -30, cz: -90, coast: 185, rim: 26, bowl: 14, x0: -190, z0: -130, size: 320, half: 7.5, cut: 6, path: null };
+/* metres. The simulated square (x0,z0,size) holds the whole island, so the crater can run over on every side, and lines up with the terrain grid (span / 256 = 2.5 m), so new land can be handed back cell for cell */
+const VOLC = { span: 640, depth: 34, cx: -30, cz: -90, coast: 185, rim: 26, bowl: 14, x0: -270, z0: -300, size: 480, half: 7.5, cut: 6, saddles: [-1.75, 2.35], path: null };
 /* the channel's centre line, t = 0 in the crater, 1 at the cliff */
 function volcPath(t) {
   const z = VOLC.cz + 8 + t * (VOLC.coast - 3), k = Math.min(1, t * 5) * (1 - t * .35);
@@ -29,6 +29,12 @@ function volcHeight(x, z, s, D) {
     const rim = 9 + 100 * Math.pow(1 - VOLC.rim / VOLC.coast, 1.5) - 2, fl = rim - VOLC.bowl, b = fl + VOLC.bowl * geSS(VOLC.rim * .5, VOLC.rim * .98, rc);
     e = b + (e - b) * geSS(VOLC.rim * .98, VOLC.rim * 1.35, rc);
   }
+  /* two saddles in the rim, west and north-east: a strong eruption runs over there first */
+  if (rc < VOLC.rim * 2)
+    for (const a of VOLC.saddles) {
+      const d = Math.atan2(Math.sin(an - a), Math.cos(an - a)) / .3;
+      e -= 4.8 * Math.exp(-d * d) * geSS(VOLC.rim * .7, VOLC.rim * .95, rc) * geSS(VOLC.rim * 2, VOLC.rim * 1.3, rc);
+    }
   return e;
 }
 function volcBuild(G, P) {

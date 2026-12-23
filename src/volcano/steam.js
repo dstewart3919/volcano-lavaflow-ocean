@@ -14,7 +14,7 @@ const VS_VS = `#version 300 es
     else { vec3 d=aV.xyz-uCamF*dot(aV.xyz,uCamF); float l=length(d); d=l>.01?d/l:uCU; vec3 e=normalize(cross(d,uCamF)); float px=max(aP.w,.0011*distance(aP.xyz,uEye)); w=aP.xyz+d*c.y*(px+min(l,18.)*.022)+e*c.x*px; }
     vP=w; gl_Position=uVP*vec4(geBend(w),1.); }`;
 const VS_FS = () => GE_HEAD + `in vec2 vQ; in vec3 vP; in vec4 vA; flat in float vS; layout(location=0) out vec4 o0; ${GE_COMMON} ${LAVA_COL}
-  uniform sampler2D uT1,uDep; uniform vec2 uRes; uniform float uKind,uGlow;
+  uniform sampler2D uT1,uDep,uAirW; uniform vec4 uGrid; uniform float uKind,uGlow;
   void main(){ float r=length(vQ), dist=length(vP-uEye); vec3 V=(vP-uEye)/dist;
     if(uKind>.5){ if(r>1.) discard; float k=1.-smoothstep(.35,1.,r); o0=vec4(geFog(lavaCol(vA.y)*uGlow*1.3*uExp,V,dist)*k,k)*vA.x; return; }
     if(r>1.) discard;
@@ -24,6 +24,7 @@ const VS_FS = () => GE_HEAD + `in vec2 vQ; in vec3 vP; in vec4 vA; flat in float
     vec3 N=normalize(uCR*(vQ.x+(n-.5)*1.4)+uCU*(vQ.y+(m-.5)*1.4)-uCamF*sqrt(max(1.05-r*r,.05)));
     float dl=dot(N,uSunL)*.5+.5, back=pow(max(dot(V,uSunL),0.),6.); vec3 c=uSunC*(.10+.42*dl*dl+.7*back*(1.-a))+mix(uAmbG,uAmbS,N.y*.5+.5)*.95;
     c*=mix(vec3(.93,.95,.97),vec3(.62,.56,.5),step(1.5,vA.w)); c+=vec3(1.,.27,.05)*vA.y*uGlow*(.55-.45*N.y);   /* lava light from below */
+    vec2 g=(vP.xz-uGrid.xy)/uGrid.z; vec2 w=texture(uAirW,g).xy*uGrid.w; c+=vec3(1.,.25,.04)*uGlow*1.5*min(w.x,.8)*exp(-max(vP.y-w.y/max(w.x,1e-4),0.)/22.)*(.7-.5*N.y);   /* and from the flow it stands over */
     o0=vec4(geFog(c*uExp,V,dist)*a,a); }`;
 class VolcSteam {
   constructor(max) {
@@ -96,7 +97,7 @@ class VolcSteam {
     /* the fountain in the vent, pulsing */
     const pw = o.power * (.45 + .55 * Math.max(0, Math.sin(this.t = (this.t || 0) + dt * 1.7) * .6 + Math.sin(this.t * .37) * .6));
     for (this.acc[2] += 55 * pw * dt; this.acc[2] >= 1; this.acc[2]--) {
-      const a = R() * 6.28, h = R() * R() * 4.6, v = 8 + R() * 11 * Math.min(1.5, .5 + pw);
+      const a = R() * 6.28, h = R() * R() * 4.6, v = 8 + R() * 11 * Math.min(2.4, .5 + pw);
       this.clot(o.vent[0] + Math.cos(a) * 2, o.vent[1] + .5, o.vent[2] + Math.sin(a) * 2, Math.cos(a) * h, v, Math.sin(a) * h, .14 + R() * R() * .42, 3.4 + R() * 2);
     }
     /* a wave shuts over hot rock: a burst */

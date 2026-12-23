@@ -12,5 +12,8 @@ module.exports = [
       if (unit === 12 && L.uSkyCube)
         unit = 13;
       if (unit === 13)
-        unit = 15;` }
+        unit = 15;` },
+  { file: 'src/engine/water/shaders.js', why: 'white sails along rocky coasts: the dry part of the water mesh lies 1 m under the ground, but on a steep shore the coarser terrain mesh leaves more than that open and the sheet poked out. It now lies 7 m under',
+    find: `y=k>0.?min(s/k,t.r):t.r-1.; }`,
+    put: `y=k>0.?min(s/k,t.r):t.r-7.; }` }
 ];

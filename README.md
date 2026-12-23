@@ -32,6 +32,6 @@ Lava runs from a crater down to the sea, cools as it goes, builds its own banks,
 
 ## How the lava works
 
-A 320 x 320 grid of 1 m cells on the GPU. Each cell keeps molten depth, temperature, skin temperature and solid rock. Lava moves only where its depth and the slope beat its strength, and gets stiffer as it cools. The skin cools fast and is torn open where the flow moves; the core cools slowly. Water quenches both and makes steam. Frozen rock raises the ground, so the flow blocks itself and finds new ways, and every few seconds the new rock is handed to the engine as real ground, so the shoreline and foam follow it.
+A grid over the whole island on the GPU (384 x 384 cells, 256 x 256 on low tiers). Each cell keeps molten depth, temperature, skin temperature and solid rock. Lava moves only where its depth and the slope beat its strength, and gets stiffer as it cools. Flow has momentum, so strong eruptions burst the banks and run over the crater's rim. The skin cools fast and is torn open where the flow moves; the core cools slowly. Water quenches both and makes steam. Frozen rock raises the ground, so the flow blocks itself and finds new ways; rock that gets too steep crumbles, so it builds a cone and a delta, not towers; and every few seconds the new rock is handed to the engine as real ground, so the shoreline and foam follow it.
 
 Hosting: GitHub Pages, branch `main`, folder `/`. Keep `.nojekyll`.
