@@ -14,3 +14,6 @@
 #vStat{font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #000;font-weight:600}
 #hud{bottom:auto;top:40px}
 body.open #vui{display:none}
+#top{padding-top:calc(10px + env(safe-area-inset-top))}
+#hud{top:calc(40px + env(safe-area-inset-top))}
+#toggle{bottom:calc(12px + env(safe-area-inset-bottom))}

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Volcano: lava into the ocean</title>
+<meta name="claude:search" content="A real-time 3D lava simulation. Molten lava runs from a volcano crater down a channel to the sea, cools, steams and freezes into new black land. Buttons change the view and time of day, a slider sets the eruption strength. WebGL demo, volcano simulator.">
 <meta name="theme-color" content="#07080b">
 <style>
 :root{--bg:#07080b;--panel:rgba(13,14,19,.88);--line:rgba(255,255,255,.08);--txt:#ebe8e3;--mut:#8d8a86;--acc:#ff7a1a}
@@ -74,6 +75,9 @@ select{width:100%;background:#16171d;color:var(--txt);border:1px solid var(--lin
 #vStat{font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #000;font-weight:600}
 #hud{bottom:auto;top:40px}
 body.open #vui{display:none}
+#top{padding-top:calc(10px + env(safe-area-inset-top))}
+#hud{top:calc(40px + env(safe-area-inset-top))}
+#toggle{bottom:calc(12px + env(safe-area-inset-bottom))}
 
 </style>
 </head>
